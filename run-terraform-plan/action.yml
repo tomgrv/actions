@@ -53,7 +53,7 @@ runs:
     - name: Run Terraform plan
       shell: sh
       env:
-        TF_DIR: ${{ inputs.path }}
+        TF_ROOT: ${{ inputs.path }}
         SECRETS_FILE: ${{ inputs.path }}/${{ inputs.secrets-file }}
         TF_IN_AUTOMATION: 'true'
         REVIEWDOG_NAME: ${{ inputs.name }}

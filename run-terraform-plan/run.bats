@@ -10,7 +10,7 @@ setup() {
   printf '#!/bin/sh\necho "sops $*" >&2\nshift 2; sh -c "$1"\n' >"$BIN/sops"
   printf '#!/bin/sh\necho "reviewdog $*" >&2\ncat\n' >"$BIN/reviewdog"
   chmod +x "$BIN"/*
-  export PATH="$BIN:$PATH" TF_DIR=infra REVIEWDOG_NAME=tfv REVIEWDOG_FAIL_LEVEL=error
+  export PATH="$BIN:$PATH" TF_ROOT=infra REVIEWDOG_NAME=tfv REVIEWDOG_FAIL_LEVEL=error
   export SECRETS_FILE="${BATS_TEST_TMPDIR}/none.env"
 }
 
@@ -27,8 +27,8 @@ setup() {
   touch "$SECRETS_FILE"
   run sh "$SCRIPT"
   [ "$status" -eq 0 ]
-  [[ "$output" == *"sops exec-env $SECRETS_FILE terraform -chdir=\"\$TF_DIR\" init -input=false"* ]]
-  [[ "$output" == *"sops exec-env $SECRETS_FILE terraform -chdir=\"\$TF_DIR\" plan -input=false"* ]]
+  [[ "$output" == *"sops exec-env $SECRETS_FILE terraform -chdir=\"\$TF_ROOT\" init -input=false"* ]]
+  [[ "$output" == *"sops exec-env $SECRETS_FILE terraform -chdir=\"\$TF_ROOT\" plan -input=false"* ]]
 }
 
 @test "the reporter is passed when set" {
