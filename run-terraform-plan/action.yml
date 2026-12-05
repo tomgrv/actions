@@ -11,7 +11,7 @@ branding:
 
 inputs:
   path:
-    description: Terraform directory, holding the sops-encrypted `secrets.sops.env` (needs the `SOPS_AGE_KEY` environment variable).
+    description: Terraform directory (`TF_ROOT`). Its sops-encrypted `secrets.sops.env`, if any, needs the `SOPS_AGE_KEY` environment variable.
     required: false
     default: terraform
   github-token:

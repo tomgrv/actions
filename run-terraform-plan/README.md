@@ -4,7 +4,7 @@
 
 Composite action that runs `terraform init`, `terraform validate` and `terraform plan` in a directory. Validate diagnostics that carry a file position are reported as inline findings with [reviewdog](../setup-reviewdog/README.md); a failing validation stops the run before the plan. Includes [**setup-terraform**](../setup-terraform/README.md).
 
-Terraform runs through the [`tf`](https://github.com/tomgrv/scripts/tree/main/tf) script, which wraps it in `sops exec-env <path>/secrets.sops.env`, so the variables of that file (provider tokens, `TF_VAR_*`, backend credentials) reach Terraform. The file must exist. Provide the age private key as the `SOPS_AGE_KEY` environment variable.
+Terraform runs through the [`tf`](https://github.com/tomgrv/scripts/tree/main/tf) script, which wraps it in `sops exec-env <path>/secrets.sops.env`, so the variables of that file (provider tokens, `TF_VAR_*`, backend credentials) reach Terraform. Without that file, terraform runs directly. Provide the age private key as the `SOPS_AGE_KEY` environment variable.
 
 ## Inputs
 
