@@ -1,0 +1,32 @@
+# @format
+
+# @package tomgrv/actions/setup-terraform
+
+name: Setup Terraform
+description: Install Terraform and sops for CI jobs (secrets in an age-encrypted secrets.sops.env).
+author: Perspikapps
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  terraform-version:
+    description: Terraform version to install (a version or constraint such as `~1.9`). Defaults to the latest.
+    required: false
+    default: latest
+  wrapper:
+    description: Install the setup-terraform stdout/stderr wrapper. Leave false so `terraform -json` output stays clean.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: ${{ inputs.terraform-version }}
+        terraform_wrapper: ${{ inputs.wrapper }}
+
+    - name: Set up sops
+      uses: nhedger/setup-sops@v2
