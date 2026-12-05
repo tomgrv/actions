@@ -1,0 +1,9 @@
+{
+  "name": "run-terraform-plan",
+  "version": "5.1.0",
+  "description": "Run terraform init, validate (reported with reviewdog) and plan.",
+  "scripts": {
+    "test": "bats run.bats"
+  },
+  "private": true
+}

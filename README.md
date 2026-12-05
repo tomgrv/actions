@@ -62,8 +62,10 @@ Set the `GITHUB_*` variables or inputs the action reads before running it.
 - [**setup-php**](setup-php/README.md): Setup PHP, Composer, and extensions as per composer for CI jobs.
 - [**setup-node**](setup-node/README.md): Setup Node.js and npm for CI jobs.
 - [**setup-reviewdog**](setup-reviewdog/README.md): Setup reviewdog for CI jobs.
+- [**setup-terraform**](setup-terraform/README.md): Install Terraform and sops for CI jobs.
 - [**resolve-environment**](resolve-environment/README.md) _(experimental)_: Resolve the deploy branch, tag, and environment from the triggering GitHub event.
 - [**run-deployer**](run-deployer/README.md) _(experimental)_: Install PHP Deployer and run a `dep` command, reporting warnings/errors via reviewdog.
+- [**run-terraform-plan**](run-terraform-plan/README.md): Run terraform init, validate (reported via reviewdog) and plan, with sops secrets.
 
 ### 📦 Monorepo
 

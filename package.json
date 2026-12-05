@@ -216,6 +216,7 @@
         "run-phpstan",
         "run-phptests",
         "run-pint",
+        "run-terraform-plan",
         "run-workspace-tests",
         "setup-gitflow",
         "setup-gitversion",
@@ -223,6 +224,7 @@
         "setup-php",
         "setup-reviewdog",
         "setup-scripts",
+        "setup-terraform",
         "split-package",
         "update-labels"
     ]

@@ -1,0 +1,62 @@
+# @format
+
+# @package tomgrv/actions/run-terraform-plan
+
+name: Run Terraform plan
+description: Run terraform init, validate (reported with reviewdog) and plan.
+author: Perspikapps
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  path:
+    description: Terraform directory.
+    required: false
+    default: terraform
+  secrets-file:
+    description: >-
+      sops-encrypted env file, relative to `path`. When it exists, init and plan
+      run under `sops exec-env` (needs the `SOPS_AGE_KEY` environment variable).
+    required: false
+    default: secrets.sops.env
+  github-token:
+    description: GitHub token for reviewdog reporting.
+    required: false
+    default: ${{ github.token }}
+  name:
+    description: Name reported by reviewdog to identify this check.
+    required: false
+    default: terraform-validate
+  reporter:
+    description: >-
+      Reporter of reviewdog command [github-pr-check,github-check,github-pr-review].
+      Defaults to the reporter resolved by setup-reviewdog for this run's context.
+    required: false
+    default: ''
+  fail-level:
+    description: 'Exit code for reviewdog if it finds at least the specified level of diagnostic [none,any,info,warning,error].'
+    required: false
+    default: error
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Terraform toolchain
+      uses: $/setup-terraform
+
+    - name: Setup Reviewdog toolchain
+      uses: $/setup-reviewdog
+      with:
+        github-token: ${{ inputs.github-token }}
+
+    - name: Run Terraform plan
+      shell: sh
+      env:
+        TF_ROOT: ${{ inputs.path }}
+        SECRETS_FILE: ${{ inputs.path }}/${{ inputs.secrets-file }}
+        TF_IN_AUTOMATION: 'true'
+        REVIEWDOG_NAME: ${{ inputs.name }}
+        REVIEWDOG_REPORTER: ${{ inputs.reporter || env.REVIEWDOG_REPORTER }}
+        REVIEWDOG_FAIL_LEVEL: ${{ inputs.fail-level }}
+      run: sh "${{ github.action_path }}/run.sh"
