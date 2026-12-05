@@ -1,5 +1,39 @@
 # Changelog
 
+## 5.2.0 (2026-12-05)
+
+*Commits from: v5.1.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.1.0' into develop ([761ddbd](https://github.com/tomgrv/actions/commit/761ddbd39727c620a8ec12286459d0fdc96986ad))
+- 🔧 bump the npm_and_yarn group across 2 directories with 2 updates (#151) ([e516d51](https://github.com/tomgrv/actions/commit/e516d51990d1bf9c2174eaa69cc6cc7d01162d01))
+- 🔧 update features (#143) ([418d47c](https://github.com/tomgrv/actions/commit/418d47c63676ddc79735d1f59befd49771a1f900))
+### 📦 check-pr-format changes
+
+#### Other changes
+
+- 📚️ 📝 sync action READMEs and rewrite root README (#149) ([c21c069](https://github.com/tomgrv/actions/commit/c21c069dc907a708ce1e41c1603be8f884143a71))
+
+### 📦 release-promote changes
+
+#### Other changes
+
+- 👷 pin scripts-ref to v4 (#148) ([5ac856a](https://github.com/tomgrv/actions/commit/5ac856a41014fbe2e53175df2d1aaee27238568b))
+- 👷 pin scripts-ref to v5 (#150) ([f50aa17](https://github.com/tomgrv/actions/commit/f50aa178f2326556660c9fcf20839723322f4534))
+
+### 📦 run-terraform-plan changes
+
+#### Features
+
+- ✨ add setup-terraform and run-terraform-plan actions (#156) ([fc9a076](https://github.com/tomgrv/actions/commit/fc9a076974f1bf7789b73a56b695d8ff04c3b19a))
+
+#### Other changes
+
+- ♻️ run terraform through the tf script (#157) ([5ff8f34](https://github.com/tomgrv/actions/commit/5ff8f34aaa30f0db94ef33610bd41651b2f4ff28))
+
 ## 5.1.0 (2026-10-15)
 
 *Commits from: v5.0.0..HEAD*
@@ -1237,5 +1271,6 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 
 
 
+
 ---
-*Generated on 2026-10-15 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-05 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*

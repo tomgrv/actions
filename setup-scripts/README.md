@@ -48,7 +48,13 @@ steps:
     - uses: tomgrv/actions/setup-scripts@v5
       with:
           scripts: json-validate json-merge
-          scripts-ref: v3
+          scripts-ref: v5
 
     - run: json-validate --help
+```
+
+## Example
+
+```yaml
+- uses: tomgrv/actions/setup-scripts@v5
 ```

@@ -68,6 +68,14 @@ jobs:
 
             - uses: tomgrv/actions/release-promote@v5
               with:
-                  scripts-ref: v3
+                  scripts-ref: v5
                   dry-run: ${{ inputs.dry_run == true }}
+```
+
+## Example
+
+```yaml
+- uses: tomgrv/actions/release-promote@v5
+  with:
+      scripts-ref: <scripts-ref>
 ```
