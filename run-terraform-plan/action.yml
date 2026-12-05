@@ -11,15 +11,9 @@ branding:
 
 inputs:
   path:
-    description: Terraform directory.
+    description: Terraform directory (`TF_ROOT`). Its sops-encrypted `secrets.sops.env`, if any, needs the `SOPS_AGE_KEY` environment variable.
     required: false
     default: terraform
-  secrets-file:
-    description: >-
-      sops-encrypted env file, relative to `path`. When it exists, init and plan
-      run under `sops exec-env` (needs the `SOPS_AGE_KEY` environment variable).
-    required: false
-    default: secrets.sops.env
   github-token:
     description: GitHub token for reviewdog reporting.
     required: false
@@ -45,6 +39,11 @@ runs:
     - name: Setup Terraform toolchain
       uses: $/setup-terraform
 
+    - name: Setup scripts toolchain
+      uses: $/setup-scripts
+      with:
+        scripts: tf
+
     - name: Setup Reviewdog toolchain
       uses: $/setup-reviewdog
       with:
@@ -54,7 +53,6 @@ runs:
       shell: sh
       env:
         TF_ROOT: ${{ inputs.path }}
-        SECRETS_FILE: ${{ inputs.path }}/${{ inputs.secrets-file }}
         TF_IN_AUTOMATION: 'true'
         REVIEWDOG_NAME: ${{ inputs.name }}
         REVIEWDOG_REPORTER: ${{ inputs.reporter || env.REVIEWDOG_REPORTER }}
