@@ -1,6 +1,6 @@
 {
   "name": "rebase-pr",
-  "version": "3.0.0",
+  "version": "5.2.0",
   "description": "Rebase the current pull request branch onto its base branch.",
   "inputs": {
     "GITHUB_TOKEN": {
