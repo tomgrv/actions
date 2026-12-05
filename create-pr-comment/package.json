@@ -1,6 +1,6 @@
 {
   "name": "create-pr-comment",
-  "version": "3.0.0",
+  "version": "5.2.0",
   "description": "Post a new comment on a pull request or issue.",
   "inputs": {
     "GITHUB_TOKEN": {
