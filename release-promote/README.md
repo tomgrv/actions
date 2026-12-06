@@ -68,7 +68,7 @@ jobs:
 
             - uses: tomgrv/actions/release-promote@v5
               with:
-                  scripts-ref: v5
+                  scripts-ref: v6
                   dry-run: ${{ inputs.dry_run == true }}
 ```
 
