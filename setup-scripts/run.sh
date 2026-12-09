@@ -9,6 +9,11 @@ set -eu
 # Idempotent: a zz-use already on PATH (a previous step, a caller image
 # that ships it, or a re-run in the same job) is reused as-is -- only
 # fetch/install when it's genuinely missing.
+SCRIPTS_REF="${SCRIPTS_REF:-}"
+# The core zz-* come from the same ref as the requested scripts, not from the
+# branch setup.sh is fetched from.
+[ -z "${SCRIPTS_REF}" ] || export ZZ_ORIGIN_REF="${SCRIPTS_REF}"
+
 if ! command -v zz-use > /dev/null 2>&1; then
     ZZ_SCRIPTS_BRANCH="${ZZ_SCRIPTS_BRANCH:-main}"
     curl -fsSL "${ZZ_SCRIPTS_SETUP_URL:-https://raw.githubusercontent.com/tomgrv/scripts/${ZZ_SCRIPTS_BRANCH}/setup.sh}" -o /tmp/zz_setup.sh
@@ -23,7 +28,6 @@ if [ -n "${GITHUB_PATH:-}" ]; then
 fi
 
 SCRIPTS="${SCRIPTS:-}"
-SCRIPTS_REF="${SCRIPTS_REF:-}"
 
 [ -z "${SCRIPTS}" ] && exit 0
 

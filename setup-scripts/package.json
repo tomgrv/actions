@@ -1,6 +1,6 @@
 {
   "name": "setup-scripts",
-  "version": "5.2.0",
+  "version": "5.3.0",
   "description": "Idempotently bootstrap zz-use from tomgrv/scripts, optionally installing specific scripts.",
   "scripts": {
     "test": "bats run.bats"

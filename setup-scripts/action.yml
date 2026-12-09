@@ -15,9 +15,9 @@ inputs:
     required: false
     default: ''
   scripts-ref:
-    description: tomgrv/scripts ref (tag/branch/commit) every name in `scripts` is pinned to, as "<name>@<ref>". Leave empty to use each script's own default origin/ref.
+    description: tomgrv/scripts ref (tag/branch/commit) the zz-* core and every name in `scripts` are pinned to, as "<name>@<ref>". Floating majors (v6) pick up patch releases; pass "main" to follow development. Leave empty to use each script's own default origin/ref.
     required: false
-    default: ''
+    default: v6
   scripts-branch:
     description: Branch to fetch tomgrv/scripts setup.sh from when bootstrapping zz-use (default "main", typically overridden to a development branch during integration testing).
     required: false
