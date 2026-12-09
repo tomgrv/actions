@@ -76,6 +76,20 @@ STUB
   [[ "$output" == *"zz-use called with: git-release-beta@v2 git-release-prod@v2"* ]]
 }
 
+@test "bootstraps the core from scripts-ref" {
+  cat >"${STUB_BIN}/curl" <<'STUB'
+#!/bin/sh
+printf 'echo "origin ref: $ZZ_ORIGIN_REF" >&2\n' >"$4"
+STUB
+  chmod +x "${STUB_BIN}/curl"
+  # no zz-use on PATH: the bootstrap runs
+  export PATH="${STUB_BIN}:/usr/bin:/bin"
+  export SCRIPTS_REF="v6"
+  run sh "$SCRIPT"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"origin ref: v6"* ]]
+}
+
 @test "errors when a requested script isn't on PATH after zz-use" {
   stub_zz_use_recording
   # git-release-beta deliberately not stubbed -- not on PATH after zz-use

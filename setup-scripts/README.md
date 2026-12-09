@@ -17,9 +17,11 @@ empty to only bootstrap `zz-use` itself, without installing anything.
 
 ### scripts-ref
 
-**Optional.** `tomgrv/scripts` ref (tag/branch/commit) every name in
-`scripts` is pinned to, applied as `<name>@<ref>`. Leave empty to use
-each script's own default origin/ref (its repo's default branch).
+**Optional** (default `v6`). `tomgrv/scripts` ref (tag/branch/commit) the
+`zz-*` core and every name in `scripts` are pinned to, applied as
+`<name>@<ref>`. A floating major (`v6`) picks up patch releases; pass
+`main` to follow development. Leave empty to use each script's own
+default origin/ref.
 
 ### scripts-branch
 
@@ -48,7 +50,7 @@ steps:
     - uses: tomgrv/actions/setup-scripts@v5
       with:
           scripts: json-validate json-merge
-          scripts-ref: v5
+          scripts-ref: v6
 
     - run: json-validate --help
 ```
