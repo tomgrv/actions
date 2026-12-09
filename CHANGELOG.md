@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.3.0 (2026-12-09)
+
+*Commits from: v5.2.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.2.0' into develop ([e74bdd8](https://github.com/tomgrv/actions/commit/e74bdd8fb7b6812682351ccf3aa0f773e62ecf3b))
+### 📦 setup-scripts changes
+
+#### Bug Fixes
+
+- 🐛 pin zz-* core and scripts to the same v6 ref (#158) ([d1fd8a7](https://github.com/tomgrv/actions/commit/d1fd8a72e9c38fb61b0becc725cc761c2c60469a))
+
 ## 5.2.0 (2026-12-05)
 
 *Commits from: v5.1.0..HEAD*
@@ -1272,5 +1287,6 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-05 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-09 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
