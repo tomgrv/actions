@@ -16,3 +16,4 @@ CHANGELOG.md export-ignore
 .agents export-ignore
 .claude export-ignore
 .gemini export-ignore
+.env.sops diff=sopsdiffer
