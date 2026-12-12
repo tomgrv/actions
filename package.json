@@ -199,6 +199,7 @@
     "create-update-ref",
     "degit-package",
     "detect-changes",
+    "klicksplit-token",
     "list-dirty",
     "list-packages",
     "list-wip",

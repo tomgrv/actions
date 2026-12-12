@@ -13,14 +13,16 @@ concurrency:
 jobs:
   configure-github:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     timeout-minutes: 10
     steps:
       - name: Generate a token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: tomgrv/actions/klicksplit-token@v5
         with:
-          client-id: ${{ secrets.KLICKSPLIT_CLIENT_ID }}
-          private-key: ${{ secrets.KLICKSPLIT_APP_KEY }}
+          url: ${{ vars.KLICKSPLIT_URL }}
       - name: Restrict main to GitHub bot
         uses: actions/github-script@v9
         with:
