@@ -38,6 +38,9 @@ jobs:
   split-packages:
     name: Split packages
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     timeout-minutes: 30
     needs: list-packages
     strategy:
@@ -51,10 +54,9 @@ jobs:
           fetch-depth: 0
       - name: Generate a token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: tomgrv/actions/klicksplit-token@v5
         with:
-          client-id: ${{ secrets.KLICKSPLIT_CLIENT_ID }}
-          private-key: ${{ secrets.KLICKSPLIT_APP_KEY }}
+          url: ${{ vars.KLICKSPLIT_URL }}
           owner: ${{ matrix.package.org }}
           repositories: ${{ matrix.package.name }}
       - name: Get GitHub App User ID

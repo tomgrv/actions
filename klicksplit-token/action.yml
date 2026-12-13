@@ -1,0 +1,54 @@
+# @format
+
+# @package tomgrv/actions/klicksplit-token
+
+name: Klicksplit Token
+description: Get a short-lived GitHub App installation token from the Klicksplit service, authenticated with the job's OIDC token.
+author: Perspikapps
+branding:
+  icon: key
+  color: green
+
+inputs:
+  url:
+    description: Base URL of the Klicksplit service (flekskit). When empty the action succeeds with empty outputs so callers can skip.
+    required: false
+    default: ''
+  owner:
+    description: Owner (user or organization) to mint the token for. Defaults to the current repository owner.
+    required: false
+    default: ${{ github.repository_owner }}
+  repositories:
+    description: Comma-separated repository names under owner. Empty means all the installation's repositories.
+    required: false
+    default: ''
+  audience:
+    description: OIDC audience the service expects.
+    required: false
+    default: klicksplit
+
+outputs:
+  token:
+    description: Installation token (masked). Empty when url is empty.
+    value: ${{ steps.mint.outputs.token }}
+  app-slug:
+    description: Slug of the GitHub App, for config-bot.
+    value: ${{ steps.mint.outputs.app_slug }}
+
+runs:
+  using: composite
+  steps:
+    - name: Setup scripts toolchain
+      uses: $/setup-scripts
+      with:
+        scripts: zz-log
+
+    - name: Get the installation token
+      id: mint
+      shell: sh
+      env:
+        KLICKSPLIT_URL: ${{ inputs.url }}
+        KLICKSPLIT_OWNER: ${{ inputs.owner }}
+        KLICKSPLIT_REPOSITORIES: ${{ inputs.repositories }}
+        KLICKSPLIT_AUDIENCE: ${{ inputs.audience }}
+      run: sh -c "${{ github.action_path }}/run.sh" >> "$GITHUB_OUTPUT"

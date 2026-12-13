@@ -56,6 +56,7 @@ Set the `GITHUB_*` variables or inputs the action reads before running it.
 ### 🔧 Utils
 
 - [**config-bot**](config-bot/README.md): Configure git bot identity and authentication for CI/CD.
+- [**klicksplit-token**](klicksplit-token/README.md): Get a GitHub App installation token from the Klicksplit service (flekskit) using the job OIDC token, instead of reading the app key from secrets.
 - [**setup-scripts**](setup-scripts/README.md) _(beta)_: Idempotently bootstrap `zz-use` from `tomgrv/scripts`, optionally installing specific scripts.
 - [**setup-gitversion**](setup-gitversion/README.md) _(beta)_: Idempotently install the `gitversion` devcontainer feature's toolchain (GitVersion CLI plus `gv`/`bump-tag`/`bump-changelog`/`bump-version`).
 - [**setup-gitflow**](setup-gitflow/README.md) _(beta)_: Install the git-flow extension if missing, then initialize it against the checked-out repo.

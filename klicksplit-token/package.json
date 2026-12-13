@@ -1,0 +1,16 @@
+{
+  "name": "klicksplit-token",
+  "version": "5.3.0",
+  "description": "Get a short-lived GitHub App installation token from the Klicksplit service using the job's OIDC token.",
+  "inputs": {
+    "url": { "description": "Base URL of the Klicksplit service (flekskit).", "required": false, "default": "" },
+    "owner": { "description": "Owner to mint the token for.", "required": false, "default": "${{ github.repository_owner }}" },
+    "repositories": { "description": "Comma-separated repository names under owner.", "required": false, "default": "" },
+    "audience": { "description": "OIDC audience the service expects.", "required": false, "default": "klicksplit" }
+  },
+  "outputs": {
+    "token": { "description": "Installation token (masked)." },
+    "app-slug": { "description": "Slug of the GitHub App." }
+  },
+  "private": true
+}
