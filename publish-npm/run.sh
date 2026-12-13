@@ -19,8 +19,8 @@ DIST_TAG="${DIST_TAG:-latest}"
 DRY_RUN="${DRY_RUN:-false}"
 
 # Validate required tools
-if ! command -v node >/dev/null 2>&1; then
-  zz-log e "node could not be found. Please install Node.js to run this action."
+if ! command -v jq >/dev/null 2>&1; then
+  zz-log e "jq could not be found. Please install jq to run this action."
   exit 1
 fi
 
@@ -40,9 +40,9 @@ if [ ! -f "package.json" ]; then
   exit 1
 fi
 
-# Extract package metadata using node (more reliable than jq for various shells)
-PACKAGE_NAME=$(node -e "console.log(require('./package.json').name)")
-PACKAGE_VERSION=$(node -e "console.log(require('./package.json').version)")
+# Extract package metadata
+PACKAGE_NAME=$(jq -r '.name // empty' package.json)
+PACKAGE_VERSION=$(jq -r '.version // empty' package.json)
 
 if [ -z "${PACKAGE_NAME}" ] || [ -z "${PACKAGE_VERSION}" ]; then
   zz-log e "Failed to extract package name or version from package.json"
