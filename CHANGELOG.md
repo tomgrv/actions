@@ -1,5 +1,32 @@
 # Changelog
 
+## 5.5.0 (2026-12-13)
+
+*Commits from: v5.4.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Bug Fixes
+
+- 🐛 shell-only setup-node and publish-npm, no workspaces error (#162) ([b676fa4](https://github.com/tomgrv/actions/commit/b676fa46e3c26b7cfdc74d5ca11cdd643d921064))
+
+#### Other changes
+
+- Merge tag 'v5.4.0' into develop ([35c4e66](https://github.com/tomgrv/actions/commit/35c4e6624bcc7325ad53400748f0cd3dcebaceb3))
+
+## 5.4.0 (2026-12-13)
+
+*Commits from: v5.3.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.3.0' into develop ([7728f29](https://github.com/tomgrv/actions/commit/7728f291acbf41cbb75204542960c784d34cc797))
+- bump bats-core/bats-action from 4.0.0 to 4.1.0 in the github-actions group across 1 directory (#153) ([9eb2dee](https://github.com/tomgrv/actions/commit/9eb2deef4c2c80fc2764411e10314dfc2c2ce963))
+- update features (#154) ([d5b528c](https://github.com/tomgrv/actions/commit/d5b528c29e1eff5cee901148b5a7ffa7eae7837e))
+- 🔧 🏷️ add the parked label and clarify priority labels (#160) ([8f8bf92](https://github.com/tomgrv/actions/commit/8f8bf92e184ec4d1604403553c21a51489c731a4))
+
 ## 5.3.0 (2026-12-09)
 
 *Commits from: v5.2.0..HEAD*
@@ -1288,5 +1315,7 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 
 
 
+
+
 ---
-*Generated on 2026-12-09 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-13 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
