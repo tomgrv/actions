@@ -1,6 +1,6 @@
 {
   "name": "update-labels",
-  "version": "3.0.0",
+  "version": "5.2.0",
   "description": "Create or update GitHub repository labels from a JSON file or inline list.",
   "inputs": {
     "GITHUB_TOKEN": {
