@@ -35,7 +35,7 @@ Dependencies are installed by the devcontainer features, not here; the baseline 
 - Stay inside the selected feature. A blocker may justify one narrow supporting fix.
 - `passing` needs the feature's `verification` steps actually run, with evidence recorded (command + result, not "looks fine").
 - Never reword, delete or weaken a feature or test to make it pass. Never loosen verification mid-feature.
-- Declared done? Run the `harness-evaluator` agent: fresh context, tries to refute the claim.
+- Declared done? Run the `evaluator` agent: fresh context, tries to refute the claim.
 
 ## Session end
 
