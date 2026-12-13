@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.5.0 (2026-12-13)
+
+*Commits from: v5.4.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Bug Fixes
+
+- 🐛 shell-only setup-node and publish-npm, no workspaces error (#162) ([b676fa4](https://github.com/tomgrv/actions/commit/b676fa46e3c26b7cfdc74d5ca11cdd643d921064))
+
+#### Other changes
+
+- Merge tag 'v5.4.0' into develop ([35c4e66](https://github.com/tomgrv/actions/commit/35c4e6624bcc7325ad53400748f0cd3dcebaceb3))
+
 ## 5.4.0 (2026-12-13)
 
 *Commits from: v5.3.0..HEAD*
@@ -1287,6 +1301,7 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 #### Other changes
 
 - import from monorepo perspikapps/flekskit (#4) ([6f53a6f](https://github.com/tomgrv/actions/commit/6f53a6f8edb7721d1ad674e432488838f2c54b4c))
+
 
 
 
