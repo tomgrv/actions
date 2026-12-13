@@ -20,6 +20,10 @@ teardown() {
 stub_npm() {
   cat > "${STUB_BIN}/npm" << STUB
 #!/bin/sh
+if [ "\$*" = "pkg get workspaces" ]; then
+  echo "\${STUB_WORKSPACES:-[\"pkg\"]}"
+  exit 0
+fi
 echo "npm \$*" >> "${CALLS_FILE}"
 for arg in "\$@"; do
   echo "arg:\$arg" >> "${CALLS_FILE}"
@@ -94,4 +98,14 @@ run_setup_node_fixture() {
   grep -qF 'arg:--cache' "${CALLS_FILE}"
   grep -qF 'arg:/tmp/npm cache' "${CALLS_FILE}"
   grep -qF 'arg:--ignore-scripts' "${CALLS_FILE}"
+}
+
+@test "omits --workspaces in a repository without workspaces" {
+  stub_npm
+  init_repo
+  export STUB_WORKSPACES='{}'
+  run run_setup_node_fixture "${TEST_DIR}/repo"
+  [ "$status" -eq 0 ]
+  grep -qF "npm ci --no-progress" "${CALLS_FILE}"
+  ! grep -qF -- "--workspaces" "${CALLS_FILE}"
 }

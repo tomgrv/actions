@@ -17,14 +17,20 @@ fi
 BARE_REPO="$(git rev-parse --is-bare-repository 2> /dev/null || echo false)"
 
 if [ "${BARE_REPO}" != 'true' ] && [ -f package-lock.json ]; then
-    python - "${INPUT_OPTIONS}" <<'PY'
-import shlex
-import subprocess
-import sys
+    # Split the options string like a shell would (quotes honoured) without evaluating it.
+    set --
+    while IFS= read -r opt; do
+        [ -z "${opt}" ] || set -- "$@" "${opt}"
+    done << EOF
+$(printf '%s' "${INPUT_OPTIONS}" | xargs -r -n1 printf '%s\n')
+EOF
 
-options = shlex.split(sys.argv[1]) if sys.argv[1] else []
-subprocess.run(["npm", "ci", "--no-progress", "--workspaces", *options], check=True)
-PY
+    # `npm ci --workspaces` fails with "No workspaces found" in a repository without workspaces.
+    if [ "$(npm pkg get workspaces 2> /dev/null)" = '{}' ]; then
+        npm ci --no-progress "$@"
+    else
+        npm ci --no-progress --workspaces "$@"
+    fi
 fi
 
 echo "TOMGRV_NODE_SETUP=true" >> "$GITHUB_ENV"
