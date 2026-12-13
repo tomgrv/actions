@@ -33,6 +33,7 @@ init_repo() {
   mkdir -p "${repo_dir}"
   git -C "${repo_dir}" init -q
   printf '{}\n' > "${repo_dir}/package-lock.json"
+  printf '{"workspaces":["pkg"]}\n' > "${repo_dir}/package.json"
 }
 
 run_setup_node_fixture() {
@@ -94,4 +95,14 @@ run_setup_node_fixture() {
   grep -qF 'arg:--cache' "${CALLS_FILE}"
   grep -qF 'arg:/tmp/npm cache' "${CALLS_FILE}"
   grep -qF 'arg:--ignore-scripts' "${CALLS_FILE}"
+}
+
+@test "omits --workspaces in a repository without workspaces" {
+  stub_npm
+  init_repo
+  printf '{"name":"x"}\n' > "${TEST_DIR}/repo/package.json"
+  run run_setup_node_fixture "${TEST_DIR}/repo"
+  [ "$status" -eq 0 ]
+  grep -qF "npm ci --no-progress" "${CALLS_FILE}"
+  ! grep -qF -- "--workspaces" "${CALLS_FILE}"
 }
