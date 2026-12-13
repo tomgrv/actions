@@ -20,6 +20,10 @@ teardown() {
 stub_npm() {
   cat > "${STUB_BIN}/npm" << STUB
 #!/bin/sh
+if [ "\$*" = "pkg get workspaces" ]; then
+  echo "\${STUB_WORKSPACES:-[\"pkg\"]}"
+  exit 0
+fi
 echo "npm \$*" >> "${CALLS_FILE}"
 for arg in "\$@"; do
   echo "arg:\$arg" >> "${CALLS_FILE}"
@@ -33,7 +37,6 @@ init_repo() {
   mkdir -p "${repo_dir}"
   git -C "${repo_dir}" init -q
   printf '{}\n' > "${repo_dir}/package-lock.json"
-  printf '{"workspaces":["pkg"]}\n' > "${repo_dir}/package.json"
 }
 
 run_setup_node_fixture() {
@@ -100,7 +103,7 @@ run_setup_node_fixture() {
 @test "omits --workspaces in a repository without workspaces" {
   stub_npm
   init_repo
-  printf '{"name":"x"}\n' > "${TEST_DIR}/repo/package.json"
+  export STUB_WORKSPACES='{}'
   run run_setup_node_fixture "${TEST_DIR}/repo"
   [ "$status" -eq 0 ]
   grep -qF "npm ci --no-progress" "${CALLS_FILE}"
