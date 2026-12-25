@@ -183,7 +183,10 @@ stub_toolchain_present() {
 
 @test "without a Docker daemon and without dotnet it errors clearly" {
   stub_scripts_toolchain
-  DOCKER_INFO_EXIT=1 PATH="${STUB_BIN}:/usr/bin:/bin" run sh "$SCRIPT"
+  # PATH of only the stubs plus symlinks to the basics, so a dotnet that the
+  # host ships (e.g. a CI runner) cannot leak in.
+  for t in cat chmod ln mkdir rm gzip gunzip; do ln -s "$(command -v $t)" "${STUB_BIN}/$t"; done
+  DOCKER_INFO_EXIT=1 PATH="${STUB_BIN}" run "$(command -v sh)" "$SCRIPT"
   [ "$status" -ne 0 ]
   [[ "$output" == *"no Docker daemon and no dotnet SDK"* ]]
 }
