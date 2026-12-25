@@ -34,6 +34,13 @@ by `actions/cache`, keyed on the runner OS and this version. A cache miss, or a
 cached archive that fails to load, falls back to pulling the image from Docker
 Hub, so the cache only ever saves a pull and never changes the result.
 
+## Without Docker (ubuntu-slim)
+
+When no Docker daemon is reachable (for example on `ubuntu-slim`, an
+unprivileged container), the action sets up .NET 8 and installs GitVersion as a
+global dotnet tool; the `gitversion` wrapper then runs `dotnet-gitversion`
+instead of the Docker image. The image cache is unused in that case.
+
 ## Works well with
 
 - [**release-promote**](../release-promote/README.md) — installs this

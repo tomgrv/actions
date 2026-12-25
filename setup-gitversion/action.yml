@@ -23,6 +23,18 @@ runs:
       with:
         scripts: zz-log gv bump-tag bump-changelog bump-version
 
+    # No Docker daemon (e.g. ubuntu-slim): run GitVersion as a dotnet tool.
+    - name: Detect Docker
+      id: docker
+      shell: sh
+      run: docker info > /dev/null 2>&1 && echo "available=true" >> "$GITHUB_OUTPUT" || echo "available=false" >> "$GITHUB_OUTPUT"
+
+    - name: Setup dotnet
+      if: steps.docker.outputs.available == 'false'
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 8.0.x
+
     # The image archive written by run.sh (docker save) is the only thing
     # cached: a miss just means run.sh pulls the image from Docker Hub as before.
     - name: Cache GitVersion image
