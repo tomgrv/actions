@@ -17,7 +17,7 @@ GITVERSION_CACHE_DIR="${GITVERSION_CACHE_DIR:-${HOME:-/tmp}/.cache/gitversion}"
 # the next run. Never fatal -- the wrapper below falls back to `docker run`,
 # which pulls the image on first use exactly as it did before caching.
 prepare_image() {
-    command -v docker > /dev/null 2>&1 || return 0
+    docker info > /dev/null 2>&1 || return 0
 
     image="gittools/gitversion:${GITVERSION_VERSION}"
     archive="${GITVERSION_CACHE_DIR}/gitversion-${GITVERSION_VERSION}.tar.gz"
@@ -46,18 +46,36 @@ prepare_image() {
     fi
 }
 
+# Without a Docker daemon the wrapper runs the dotnet tool: install it
+# (needs the dotnet SDK, which the action sets up in that case).
+install_dotnet_tool() {
+    docker info > /dev/null 2>&1 && return 0
+    command -v dotnet > /dev/null 2>&1 || {
+        zz-log e "setup-gitversion: no Docker daemon and no dotnet SDK"
+        exit 1
+    }
+    dotnet tool install --global GitVersion.Tool --version "${GITVERSION_VERSION}" > /dev/null 2>&1 \
+        || dotnet tool update --global GitVersion.Tool --version "${GITVERSION_VERSION}" > /dev/null
+}
+
 # Idempotent: skip the (network) install when a previous step in the same
 # job, or a caller image that ships it, already put these tools on PATH.
 if ! command -v gitversion > /dev/null 2>&1; then
-    # Mirrors install-tools.sh's own docker-gitversion wrapper.
+    # Mirrors install-tools.sh's own docker-gitversion wrapper: Docker image if
+    # a daemon is reachable, else the dotnet tool (ubuntu-slim has no Docker).
     cat > "${INSTALL_BIN_DIR}/docker-gitversion" << DOCKERWRAP
 #!/bin/sh
-cd "\$(git rev-parse --show-toplevel)" && \\
-docker run --rm -v "\$(git rev-parse --show-toplevel):/repo" gittools/gitversion:${GITVERSION_VERSION} /repo "\$@"
+cd "\$(git rev-parse --show-toplevel)" || exit 1
+if docker info > /dev/null 2>&1; then
+    exec docker run --rm -v "\$PWD:/repo" gittools/gitversion:${GITVERSION_VERSION} /repo "\$@"
+fi
+PATH="\$PATH:\$HOME/.dotnet/tools"
+exec dotnet-gitversion "\$PWD" "\$@"
 DOCKERWRAP
     chmod +x "${INSTALL_BIN_DIR}/docker-gitversion"
     ln -sf "${INSTALL_BIN_DIR}/docker-gitversion" "${INSTALL_BIN_DIR}/gitversion"
     prepare_image
+    install_dotnet_tool
 fi
 
 export PATH="${INSTALL_BIN_DIR}:$PATH"

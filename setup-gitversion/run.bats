@@ -38,6 +38,7 @@ teardown() {
 }
 
 # docker stand-in: logs every call; behaviour is driven by env vars.
+#   DOCKER_INFO_EXIT    -> exit code of `docker info` (nonzero = no daemon)
 #   DOCKER_HAS_IMAGE=1  -> `image inspect` succeeds (image already local)
 #   DOCKER_LOAD_EXIT    -> exit code of `docker load` (default 0)
 #   DOCKER_PULL_EXIT    -> exit code of `docker pull` (default 0)
@@ -47,6 +48,7 @@ stub_docker() {
 #!/bin/sh
 echo "docker $*" >> "${DOCKER_LOG}"
 case "$1" in
+  info) exit "${DOCKER_INFO_EXIT:-0}" ;;
   image) [ "${DOCKER_HAS_IMAGE:-0}" = 1 ] && exit 0; exit 1 ;;
   load) cat > /dev/null; exit "${DOCKER_LOAD_EXIT:-0}" ;;
   pull) exit "${DOCKER_PULL_EXIT:-0}" ;;
@@ -167,4 +169,36 @@ stub_toolchain_present() {
   run sh "$SCRIPT"
   [ "$status" -eq 0 ]
   [ ! -e "$DOCKER_LOG" ]
+}
+
+@test "without a Docker daemon it skips the image and installs the dotnet tool" {
+  stub_scripts_toolchain
+  printf '#!/bin/sh\necho "dotnet $*" >> "%s"\n' "$DOCKER_LOG" > "${STUB_BIN}/dotnet"
+  chmod +x "${STUB_BIN}/dotnet"
+  DOCKER_INFO_EXIT=1 run sh "$SCRIPT"
+  [ "$status" -eq 0 ]
+  ! grep -qE "docker (image|load|pull|save)" "$DOCKER_LOG"
+  grep -qF "dotnet tool install --global GitVersion.Tool --version 6.5.1" "$DOCKER_LOG"
+}
+
+@test "without a Docker daemon and without dotnet it errors clearly" {
+  stub_scripts_toolchain
+  # PATH of only the stubs plus symlinks to the basics, so a dotnet that the
+  # host ships (e.g. a CI runner) cannot leak in.
+  for t in cat chmod ln mkdir gzip gunzip; do ln -s "$(command -v $t)" "${STUB_BIN}/$t"; done
+  DOCKER_INFO_EXIT=1 run "$(command -v env)" PATH="${STUB_BIN}" "$(command -v sh)" "$SCRIPT"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"no Docker daemon and no dotnet SDK"* ]]
+}
+
+@test "the wrapper runs dotnet-gitversion when Docker is unavailable" {
+  stub_scripts_toolchain
+  stub dotnet 0
+  stub dotnet-gitversion 0
+  git init -q "${STUB_BIN}/repo"
+  DOCKER_INFO_EXIT=1 sh "$SCRIPT" 2> /dev/null
+  cd "${STUB_BIN}/repo"
+  DOCKER_INFO_EXIT=1 run gitversion -showvariable SemVer
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"called: dotnet-gitversion"* ]]
 }
