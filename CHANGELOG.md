@@ -1,5 +1,28 @@
 # Changelog
 
+## 5.7.0 (2026-12-28)
+
+*Commits from: v5.6.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.6.0' into develop ([c3f17fc](https://github.com/tomgrv/actions/commit/c3f17fc4d4a490737a2f4d184059306bc935d7be))
+- update features (#171) ([01b3fcf](https://github.com/tomgrv/actions/commit/01b3fcff6824234a282039db48876485357c42ed))
+- 👷 run Release Prod on ubuntu-slim (#170) ([338c61e](https://github.com/tomgrv/actions/commit/338c61e0a6e7a614e3b9b2be43db10e7bb9ceedf))
+### 📦 setup-gitversion changes
+
+#### Bug Fixes
+
+- 🐛 hide GITHUB_ACTIONS from the dotnet tool (#173) ([dba9f05](https://github.com/tomgrv/actions/commit/dba9f05276390f554755ff22df88de8a33ba577a))
+
+### 📦 setup-scripts changes
+
+#### Bug Fixes
+
+- 🐛 retry the setup.sh download on transient errors (#172) ([ff4845d](https://github.com/tomgrv/actions/commit/ff4845db9f63719e55e2ed2ccc0e5dfeb063ca46))
+
 ## 5.6.0 (2026-12-28)
 
 *Commits from: v5.5.0..HEAD*
@@ -1321,6 +1344,7 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 #### Other changes
 
 - import from monorepo perspikapps/flekskit (#4) ([6f53a6f](https://github.com/tomgrv/actions/commit/6f53a6f8edb7721d1ad674e432488838f2c54b4c))
+
 
 
 
