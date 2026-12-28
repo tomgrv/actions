@@ -1,5 +1,25 @@
 # Changelog
 
+## 5.6.0 (2026-12-28)
+
+*Commits from: v5.5.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.5.0' into develop ([099ad67](https://github.com/tomgrv/actions/commit/099ad67bc8226bf65ed5dc13e71118b406029dda))
+- update features (#163) ([1d320ca](https://github.com/tomgrv/actions/commit/1d320ca9a4eba3e146cb5575505e193999c33fa8))
+- 👷 run light workflows on ubuntu-slim (#166) ([f36a803](https://github.com/tomgrv/actions/commit/f36a803fc3a42dd3ae9235052f20ea8bfd98fe8d))
+- 🔧 bump the npm_and_yarn group across 1 directory with 1 update (#165) ([9ee24a5](https://github.com/tomgrv/actions/commit/9ee24a533975a2bc965ae9fe5c9a0f3f0cbc2f5a))
+- 🔧 point governance source to deskale hub (#164) ([b3ea60e](https://github.com/tomgrv/actions/commit/b3ea60ec754ad503734691bd40639beff265eea9))
+- 🔧 update features (#161) ([a0a2cd0](https://github.com/tomgrv/actions/commit/a0a2cd0785256a644f7cd8f681f1600f5f417091))
+### 📦 setup-gitversion changes
+
+#### Features
+
+- ✨ fall back to the dotnet tool without Docker (#167) ([02ec3a8](https://github.com/tomgrv/actions/commit/02ec3a8d2881c90164eb32cd21ecda130fc99954))
+
 ## 5.5.0 (2026-12-13)
 
 *Commits from: v5.4.0..HEAD*
@@ -1317,5 +1337,6 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-13 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-28 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
