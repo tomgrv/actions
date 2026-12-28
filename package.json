@@ -226,6 +226,7 @@
     "setup-scripts",
     "setup-terraform",
     "split-package",
-    "update-labels"
+    "update-labels",
+    "validate-names"
   ]
 }

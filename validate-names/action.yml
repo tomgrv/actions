@@ -1,0 +1,30 @@
+# @format
+
+# @package tomgrv/actions/validate-names
+
+name: Validate Names
+description: Check names found in repo files against the naming rules declared in a local config file.
+author: Perspikapps
+branding:
+  icon: check-square
+  color: blue
+
+inputs:
+  config:
+    description: Path of the sh config file the consuming repo owns (see tomgrv/scripts validate-names). It is sourced as shell, so it must be trusted.
+    required: false
+    default: .github/names.conf
+
+runs:
+  using: composite
+  steps:
+    - name: Setup scripts toolchain
+      uses: $/setup-scripts
+      with:
+        scripts: validate-names
+
+    - name: Validate names
+      shell: sh
+      env:
+        NAMES_CONFIG: ${{ inputs.config }}
+      run: sh -c "${{ github.action_path }}/run.sh"

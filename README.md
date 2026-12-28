@@ -96,6 +96,7 @@ Set the `GITHUB_*` variables or inputs the action reads before running it.
 - [**rebase-pr**](rebase-pr/README.md): Rebase the head branch of a pull request onto its base branch.
 - [**check-pr-format**](check-pr-format/README.md): Validate PR title and body format.
 - [**check-pr-source-branch**](check-pr-source-branch/README.md) _(beta)_: Reject PRs from the main branch unless marked as a hotfix.
+- [**validate-names**](validate-names/README.md) _(beta)_: Check names in repo files against the rules of a local config.
 - [**check-secret**](check-secret/README.md): Scan pull request changes for leaked secrets.
 - [**check-security-npm**](check-security-npm/README.md): Audit npm dependencies for known vulnerabilities.
 - [**check-lock**](check-lock/README.md) _(beta)_: Validate composer.json/composer.lock and package.json/package-lock.json — schema, publish-readiness, and lock coherence — via reviewdog.

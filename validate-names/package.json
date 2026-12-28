@@ -1,0 +1,16 @@
+{
+  "name": "validate-names",
+  "version": "5.1.0",
+  "description": "Check names found in repo files against the naming rules declared in a local config file.",
+  "scripts": {
+    "test": "bats run.bats"
+  },
+  "inputs": {
+    "NAMES_CONFIG": {
+      "description": "Path of the sh config file the consuming repo owns.",
+      "required": false,
+      "default": ".github/names.conf"
+    }
+  },
+  "private": true
+}
