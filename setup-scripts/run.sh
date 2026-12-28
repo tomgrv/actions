@@ -16,7 +16,7 @@ SCRIPTS_REF="${SCRIPTS_REF:-}"
 
 if ! command -v zz-use > /dev/null 2>&1; then
     ZZ_SCRIPTS_BRANCH="${ZZ_SCRIPTS_BRANCH:-main}"
-    curl -fsSL "${ZZ_SCRIPTS_SETUP_URL:-https://raw.githubusercontent.com/tomgrv/scripts/${ZZ_SCRIPTS_BRANCH}/setup.sh}" -o /tmp/zz_setup.sh
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 "${ZZ_SCRIPTS_SETUP_URL:-https://raw.githubusercontent.com/tomgrv/scripts/${ZZ_SCRIPTS_BRANCH}/setup.sh}" -o /tmp/zz_setup.sh
     sh /tmp/zz_setup.sh
     rm -f /tmp/zz_setup.sh
 fi

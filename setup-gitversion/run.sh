@@ -70,7 +70,9 @@ if docker info > /dev/null 2>&1; then
     exec docker run --rm -v "\$PWD:/repo" gittools/gitversion:${GITVERSION_VERSION} /repo "\$@"
 fi
 PATH="\$PATH:\$HOME/.dotnet/tools"
-exec dotnet-gitversion "\$PWD" "\$@"
+# GITHUB_ACTIONS makes GitVersion create a local branch for every remote branch
+# (the container never sees it), which breaks git-release-beta's release/* scan.
+exec env -u GITHUB_ACTIONS dotnet-gitversion "\$PWD" "\$@"
 DOCKERWRAP
     chmod +x "${INSTALL_BIN_DIR}/docker-gitversion"
     ln -sf "${INSTALL_BIN_DIR}/docker-gitversion" "${INSTALL_BIN_DIR}/gitversion"
