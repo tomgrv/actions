@@ -21,7 +21,7 @@ concurrency:
 jobs:
   validate-lock:
     name: Validate lock coherence
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7

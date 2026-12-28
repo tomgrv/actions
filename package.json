@@ -1,7 +1,7 @@
 {
   "name": "@tomgrv/actions",
   "description": "Composite GitHub Actions for monorepo split, PR validation and PHP setup",
-  "version": "5.5.0",
+  "version": "5.6.0",
   "config": {
     "commitizen": {
       "path": "@commitlint/cz-commitlint"
@@ -99,10 +99,13 @@
     "!(*package-lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
       "npx --yes prettier --write"
     ],
-    "!(*schema|package-lock).json": [
+    "!(*schema|*lock).json": [
       "json-normalize -c -w -a -i -t 4 -f local -l true"
     ],
     "!(templates/**/*|**/package-lock|package-lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
+      "npx --yes prettier --write"
+    ],
+    "!(templates/**/*|.agents/**|**/*lock|*lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
       "npx --yes prettier --write"
     ],
     "!(templates/**/*|.agents/**|**/package-lock|package-lock).{js,jsx,ts,tsx,md,html,css,vue,yaml,yml,json}": [
