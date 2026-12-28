@@ -79,7 +79,9 @@ STUB
 @test "bootstraps the core from scripts-ref" {
   cat >"${STUB_BIN}/curl" <<'STUB'
 #!/bin/sh
-printf 'echo "origin ref: $ZZ_ORIGIN_REF" >&2\n' >"$4"
+# the output file is the argument after -o
+while [ "$1" != "-o" ]; do shift; done
+printf 'echo "origin ref: $ZZ_ORIGIN_REF" >&2\n' >"$2"
 STUB
   chmod +x "${STUB_BIN}/curl"
   # no zz-use on PATH: the bootstrap runs
