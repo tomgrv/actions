@@ -194,11 +194,12 @@ stub_toolchain_present() {
 @test "the wrapper runs dotnet-gitversion when Docker is unavailable" {
   stub_scripts_toolchain
   stub dotnet 0
-  stub dotnet-gitversion 0
+  printf '#!/bin/sh\necho "called: dotnet-gitversion GITHUB_ACTIONS=${GITHUB_ACTIONS:-unset}" >&2\n' > "${STUB_BIN}/dotnet-gitversion"
+  chmod +x "${STUB_BIN}/dotnet-gitversion"
   git init -q "${STUB_BIN}/repo"
   DOCKER_INFO_EXIT=1 sh "$SCRIPT" 2> /dev/null
   cd "${STUB_BIN}/repo"
-  DOCKER_INFO_EXIT=1 run gitversion -showvariable SemVer
+  DOCKER_INFO_EXIT=1 GITHUB_ACTIONS=true run gitversion -showvariable SemVer
   [ "$status" -eq 0 ]
-  [[ "$output" == *"called: dotnet-gitversion"* ]]
+  [[ "$output" == *"called: dotnet-gitversion GITHUB_ACTIONS=unset"* ]]
 }
