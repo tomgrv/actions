@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.8.0 (2026-12-29)
+
+*Commits from: v5.7.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.7.0' into develop ([a586d54](https://github.com/tomgrv/actions/commit/a586d546acc8728fffd6b1203ef6e8ddb98714b6))
+- 👷 🔧 make Klicksplit workflows manual-only (#175) ([e3c6f16](https://github.com/tomgrv/actions/commit/e3c6f163cc7c040aca22077d6bc073db0ab1b75a))
+- 🔧 bump es-toolkit to 1.54.0 (#174) ([d8db66e](https://github.com/tomgrv/actions/commit/d8db66e448078244f23c5bc4951b489e93f7188e))
+
 ## 5.7.0 (2026-12-28)
 
 *Commits from: v5.6.0..HEAD*
@@ -1362,5 +1374,6 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-28 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2026-12-29 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
