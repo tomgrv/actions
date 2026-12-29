@@ -2,12 +2,7 @@
 
 name: 'Split Monorepo'
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - '*'
-  workflow_dispatch: null
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
