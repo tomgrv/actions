@@ -2,9 +2,7 @@
 
 name: 'Configure GitHub'
 on:
-  schedule:
-    - cron: 0 4 * * 1
-  workflow_dispatch: null
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
