@@ -1,0 +1,16 @@
+{
+  "name": "setup-sops",
+  "version": "5.8.0",
+  "description": "Install sops on amd64 and arm64 runners.",
+  "scripts": {
+    "test": "bats run.bats"
+  },
+  "inputs": {
+    "SOPS_VERSION": {
+      "description": "sops version to install (such as `3.13.3`). Defaults to the version pinned by the `setup-sops` script.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "private": true
+}
