@@ -40,10 +40,15 @@ if [ ! -f "${ABS_DIR}/package.json" ] && [ ! -f "${ABS_DIR}/composer.json" ]; th
   exit 1
 fi
 
-# Run splitsh-lite; it outputs the SHA of the tip of the extracted subtree.
+# splitsh-lite (x86-64 only) or git subtree, which yields the same commits:
+# both output the SHA of the tip of the extracted subtree.
 printf '%s\n' "Splitting '${REL_DIR}/' from monorepo at ${REPO_ROOT}..." >&2
-SPLIT_BIN=/usr/local/bin/splitsh-lite
-SPLIT_SHA=$("${SPLIT_BIN}" --prefix="${REL_DIR}/" || true)
+SPLIT_BIN="${SPLIT_BIN:-/usr/local/bin/splitsh-lite}"
+if [ -x "${SPLIT_BIN}" ]; then
+  SPLIT_SHA=$("${SPLIT_BIN}" --prefix="${REL_DIR}/" || true)
+else
+  SPLIT_SHA=$(git -C "${REPO_ROOT}" subtree split --prefix="${REL_DIR}" || true)
+fi
 
 if [ -z "${SPLIT_SHA}" ]; then
   printf '%s\n' "No commits found for '${REL_DIR}', skipping." >&2

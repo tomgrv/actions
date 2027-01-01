@@ -41,7 +41,7 @@ runs:
       uses: actions/cache@v5
       with:
         path: ~/.cache/gitversion
-        key: gitversion-image-${{ runner.os }}-${{ inputs.gitversion-version }}
+        key: gitversion-image-${{ runner.os }}-${{ runner.arch }}-${{ inputs.gitversion-version }}
 
     - name: Install GitVersion toolchain
       shell: sh

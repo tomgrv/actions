@@ -52,6 +52,8 @@ runs:
 
     - name: Cache splitsh-lite
       id: cache-splitsh
+      # splitsh-lite only ships x86-64 binaries; run.sh uses git subtree elsewhere.
+      if: runner.arch == 'X64'
       uses: actions/cache@v5
       with:
         path: /usr/local/bin/splitsh-lite
@@ -61,7 +63,7 @@ runs:
 
     - name: Install splitsh-lite
       id: setup-splitsh
-      if: steps.cache-splitsh.outputs.cache-hit != 'true'
+      if: runner.arch == 'X64' && steps.cache-splitsh.outputs.cache-hit != 'true'
       shell: sh
       env:
         SPLITSH_VERSION: ${{ inputs.splitsh-version }}
