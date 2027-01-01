@@ -57,3 +57,24 @@ run_split() {
   [ "$status" -eq 0 ]
   echo "$output" | grep -q "^split_commit_hash="
 }
+
+@test "splits with git subtree when splitsh-lite is absent" {
+  work="$(mktemp -d)"
+  TEMP_DIRS="${TEMP_DIRS} ${work}"
+  export GIT_CONFIG_GLOBAL="${work}/gitconfig"
+  git config --global user.name t
+  git config --global user.email t@example.com
+  git config --global url."${work}/origin.git".insteadOf https://github.com/org/repo
+  git init -q --bare "${work}/origin.git"
+  git init -q "${work}/mono"
+  cd "${work}/mono"
+  git remote add origin https://github.com/org/mono.git
+  mkdir -p packages/core
+  echo '{}' >packages/core/package.json
+  git add -A
+  git commit -qm init
+  SPLIT_BIN=/nonexistent run run_split packages/core org/repo
+  [ "$status" -eq 0 ]
+  sha="$(git subtree split --prefix=packages/core 2>/dev/null)"
+  echo "$output" | grep -qx "split-sha=${sha}"
+}
