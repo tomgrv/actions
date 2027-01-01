@@ -1,5 +1,27 @@
 # Changelog
 
+## 5.9.0 (2027-01-01)
+
+*Commits from: v5.8.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.8.0' into develop ([ca3b828](https://github.com/tomgrv/actions/commit/ca3b82887599a313583d7d55add0eb544c526f01))
+- 👷 🔥 remove Klicksplit token workflows (#177) ([acf7914](https://github.com/tomgrv/actions/commit/acf791462ec7a2e2acb4cc17b5c6c45b2b6a52d6))
+### 📦 setup-sops changes
+
+#### Features
+
+- ✨ add sops setup for amd64 and arm64 runners (#178) ([c0df184](https://github.com/tomgrv/actions/commit/c0df184b32b6a4f8615b01290c1f9658b6564a24))
+
+### 📦 split-package,setup-gitversion changes
+
+#### Bug Fixes
+
+- 🐛 support Arm runners (#179) ([6e9637b](https://github.com/tomgrv/actions/commit/6e9637bf6060147afb517fd39c22d293695fc73b))
+
 ## 5.8.0 (2026-12-29)
 
 *Commits from: v5.7.0..HEAD*
@@ -1375,5 +1397,6 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 
 
 
+
 ---
-*Generated on 2026-12-29 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2027-01-01 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*

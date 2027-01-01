@@ -2,7 +2,7 @@
 
 # GitHub Action: Split Package
 
-Splits a package from a monorepo a separate repository using [splitsh-lite](https://github.com/splitsh/lite). The action extracts the commit history of the given package directory, pushes a split branch to the origin repository, and exposes a working directory ready for use with `create-pr`.
+Splits a package from a monorepo a separate repository using [splitsh-lite](https://github.com/splitsh/lite). On runners that are not x86-64, for which splitsh-lite ships no binary, it uses `git subtree split` instead: the content is the same, but the split SHA (and so the branch name) can differ from splitsh-lite, for instance when an author name ends with a dot. The action extracts the commit history of the given package directory, pushes a split branch to the origin repository, and exposes a working directory ready for use with `create-pr`.
 
 ## Inputs
 
