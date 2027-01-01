@@ -29,4 +29,4 @@ runs:
         terraform_wrapper: ${{ inputs.wrapper }}
 
     - name: Set up sops
-      uses: nhedger/setup-sops@v2
+      uses: $/setup-sops

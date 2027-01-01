@@ -227,6 +227,7 @@
     "setup-php",
     "setup-reviewdog",
     "setup-scripts",
+    "setup-sops",
     "setup-terraform",
     "split-package",
     "update-labels"
