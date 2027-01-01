@@ -40,8 +40,9 @@ if [ ! -f "${ABS_DIR}/package.json" ] && [ ! -f "${ABS_DIR}/composer.json" ]; th
   exit 1
 fi
 
-# splitsh-lite (x86-64 only) or git subtree, which yields the same commits:
-# both output the SHA of the tip of the extracted subtree.
+# splitsh-lite (x86-64 only) or git subtree: both output the SHA of the tip of
+# the extracted subtree. Same content; the SHA differs when an author name ends
+# in a dot (libgit2 trims it), which only changes the sync branch name.
 printf '%s\n' "Splitting '${REL_DIR}/' from monorepo at ${REPO_ROOT}..." >&2
 SPLIT_BIN="${SPLIT_BIN:-/usr/local/bin/splitsh-lite}"
 if [ -x "${SPLIT_BIN}" ]; then
