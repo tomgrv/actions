@@ -1,5 +1,19 @@
 {
   "skills": {
+    "accessibility-review": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "47f1742bc651c43275a313d159623cf51b5cda8934bfc9088c404a593e5a7e9e",
+      "skillPath": "design/skills/accessibility-review/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "architecture": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "798fb80a8686ffbde8d5461f2c870f019c8cd53434bb7409babd3bc5da952c6a",
+      "skillPath": "engineering/skills/architecture/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
     "cavecrew": {
       "computedHash": "882d606e3f203692eeeefc6169867772936f522ce3fe71d32f167b5ab6c8b6b2",
       "skillPath": "skills/cavecrew/SKILL.md",
@@ -100,11 +114,60 @@
       "source": "strands-agents/agent-sop",
       "sourceType": "github"
     },
+    "debug": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "999969754b1ae08a2dd8036e901174e0ec71b1dbead9bc955f9bd893ed770d64",
+      "skillPath": "engineering/skills/debug/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "design-handoff": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "a6db910224e53fcdf627d06950400f714bf85957ccf9b9824f195c209bae44b3",
+      "skillPath": "design/skills/design-handoff/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "ea43527b6f738c03f2a5fbaf76a2567b0271ebbb0d158aa9c618321366aaaff8",
+      "skillPath": "design/skills/design-system/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+      "computedHash": "885144af31d84c86a175239f5afed5a1873440fb5238efd2c8ea100b48f9d445",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
+      "computedHash": "d4e7ce63fc7f70a951df176385fd4207478cf1e2c6b5e65ecbda34f1bd644412",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
     "harness": {
       "commit": "70b08eb5ad760b351f292d796034058d34eb72b7",
       "computedHash": "8d91fb0492159c94fd10c229415bbdac06e8b2cdfffc97efd4173849f6d66af7",
       "skillPath": ".agents/skills/harness/SKILL.md",
       "source": "tomgrv/devcontainer-features",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "a4c486206b5f17c7aab885bc314046352c62877a",
+      "computedHash": "48b10cd4340170104779e01ccabc54210976cf2366c556a0ec31e91275e3b20a",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
       "sourceType": "github"
     },
     "investigate-first": {
@@ -123,6 +186,13 @@
       "computedHash": "e7c6efc84ff8f85d0242e7f29f51c09fd333c294cc3123ef8ee4b2aca2a93192",
       "skillPath": "skills/migration/SKILL.md",
       "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "no-slop-ui": {
+      "commit": "50a6a729f009597b3d1b992af475c455bec777ba",
+      "computedHash": "63c6cf7f0fcc5419f7f561ffd17ad6799bdaa2f3e5280d0eca22b7288a248e1b",
+      "skillPath": "SKILL.md",
+      "source": "LeoStehlik/no-slop-ui",
       "sourceType": "github"
     },
     "ponytail": {
@@ -171,6 +241,41 @@
       "computedHash": "5fa48d8d44e476bd633b0dc856b8342a715b5d5416b01778df5d6245b360c9df",
       "skillPath": "skills/surgical-patch/SKILL.md",
       "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "system-design": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "af8f7a393dea88bf9f4a4bc2c799ece207f6988436a7eab1f805e5384948b3fd",
+      "skillPath": "engineering/skills/system-design/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "tech-debt": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "2deda1799b063b0acec4f66b4a3f57be882ff33c08405be3093c98705f55e870",
+      "skillPath": "engineering/skills/tech-debt/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "testing-strategy": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "baedd86aacb5771735dd1174d85c7c1e0e8375f4202b4e4ca141b22d5ddcc59f",
+      "skillPath": "engineering/skills/testing-strategy/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "4904191fb2b6a56c90d6b8cd10c50462a578dd29",
+      "computedHash": "c0ef2d65d90faebbd6e7a6b2a3a0345f88c514d0e457f055dcafe3b90755c89c",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ux-copy": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "107740b4daeea92f9bed76fb89ad55b7dbe6733af418baeb797e6d577fe6faeb",
+      "skillPath": "design/skills/ux-copy/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
       "sourceType": "github"
     },
     "verify-and-stop": {
