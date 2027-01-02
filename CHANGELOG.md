@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.10.0 (2027-01-02)
+
+*Commits from: v5.9.0..HEAD*
+
+### 📂 Unscoped changes
+
+#### Other changes
+
+- Merge tag 'v5.9.0' into develop ([e106fd4](https://github.com/tomgrv/actions/commit/e106fd45116c217b3ead1b1ef0b4b1d946562412))
+- 🔧 bump js-yaml from 4.3.2 to 4.3.3 in the npm_and_yarn group across 1 directory (#180) ([50c58e2](https://github.com/tomgrv/actions/commit/50c58e225b9353be447a3ce3ccd8e6a76a3547f7))
+
 ## 5.9.0 (2027-01-01)
 
 *Commits from: v5.8.0..HEAD*
@@ -1398,5 +1409,6 @@ _Commits from: 7de041a1f6cc92abe82b86a200dfa0df0a404d7e..HEAD_
 
 
 
+
 ---
-*Generated on 2027-01-01 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
+*Generated on 2027-01-02 by [tomgrv/devcontainer-features](https://github.com/tomgrv/devcontainer-features)*
